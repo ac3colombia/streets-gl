@@ -17,27 +17,26 @@ const Key: React.FC<{text: string}> = ({text}) => {
 
 const KeysConfig: {keys: JSX.Element; desc: string}[] = [
 	{
-		keys: <><Key text='W'/> <Key text='A'/> <Key text='S'/> <Key text='D'/> (+ <Key text='Shift'/> ) or left mouse
-			button</>,
-		desc: 'Camera movement'
+		keys: <><Key text='W'/> <Key text='A'/> <Key text='S'/> <Key text='D'/> (+ <Key text='Shift'/> ) o botón izquierdo del mouse</>,
+		desc: 'Mover la cámara'
 	}, {
-		keys: <><Key text='Q'/> <Key text='E'/> <Key text='R'/> <Key text='F'/> or right mouse button</>,
-		desc: 'Camera pitch and yaw'
+		keys: <><Key text='Q'/> <Key text='E'/> <Key text='R'/> <Key text='F'/> o botón derecho del mouse</>,
+		desc: 'Inclinar y girar la cámara'
 	}, {
-		keys: <>Middle mouse button</>,
-		desc: '2x camera zoom'
+		keys: <>Botón central del mouse</>,
+		desc: 'Acercar la cámara al doble (2x)'
 	}, {
 		keys: <Key text='Tab'/>,
-		desc: 'Toggle between ground camera mode (default) and free camera mode'
+		desc: 'Cambiar entre cámara a ras de suelo (predeterminada) y cámara libre'
 	}, {
 		keys: <><Key text='Ctrl'/> + <Key text='P'/></>,
-		desc: 'Purge all loaded tiles'
+		desc: 'Borrar todas las teselas cargadas'
 	}, {
 		keys: <><Key text='Ctrl'/> + <Key text='U'/></>,
-		desc: 'Toggle UI visibility'
+		desc: 'Mostrar u ocultar la interfaz'
 	}, {
 		keys: <><Key text='Ctrl'/> + <Key text='B'/></>,
-		desc: 'Pause air traffic'
+		desc: 'Pausar el tráfico aéreo'
 	}
 ];
 
@@ -48,7 +47,7 @@ const InfoModalPanel: React.FC<{
 		onClose
 	}
 ) => {
-	return <ModalPanel title={'Information'} onClose={onClose}>
+	return <ModalPanel title={'Información'} onClose={onClose}>
 		<ModalCategoryContainer>
 			<ModalCategory>
 				<ModalPar isSmall={true}>
@@ -70,7 +69,7 @@ const InfoModalPanel: React.FC<{
 							target={'_blank'}
 						>
 							<ModalButton
-								text={'GitHub repository'}
+								text={'Repositorio en GitHub'}
 								icon={<IoLogoGithub size={16}/>}
 							/>
 						</a>
@@ -80,7 +79,7 @@ const InfoModalPanel: React.FC<{
 							target={'_blank'}
 						>
 							<ModalButton
-								text={'Discord server'}
+								text={'Servidor de Discord'}
 								icon={<IoLogoDiscord size={16}/>}
 							/>
 						</a>
@@ -89,7 +88,7 @@ const InfoModalPanel: React.FC<{
 			</ModalCategory>
 		</ModalCategoryContainer>
 		<ModalCategoryContainer>
-			<ModalCategory label={'Keyboard and mouse controls'}>
+			<ModalCategory label={'Controles de teclado y mouse'}>
 				<div className={styles.controls}>
 					{
 						KeysConfig.map(({keys, desc}, i) => (

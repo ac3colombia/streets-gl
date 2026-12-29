@@ -1,4 +1,5 @@
-import React, {useCallback, useState} from "react";
+import React, {useCallback, useContext, useState} from "react";
+import {ActionsContext} from "~/app/ui/UI";
 import {debounce} from "~/app/ui/utils";
 import SearchBar from "~/app/ui/components/SearchPanel/SearchBar";
 import SearchResults from "~/app/ui/components/SearchPanel/SearchResults";
@@ -13,7 +14,13 @@ interface SearchResult {
 	type: string;
 }
 
-async function searchByText(text: string): Promise<SearchResult[]> {
+export function photonDisplayName(p: Record<string, any>): string {
+	const street = [p.street, p.housenumber].filter(Boolean).join(' ');
+	const parts = [p.name, street, p.city ?? p.county, p.state, p.country].filter(Boolean);
+	return parts.filter((s, i) => parts.indexOf(s) === i).join(', ') || 'Lugar sin nombre';
+}
+
+async function searchByText(text: string, bias: [number, number] = null): Promise<SearchResult[]> {
 	text = text.trim();
 
 	const results: SearchResult[] = [];
@@ -22,11 +29,21 @@ async function searchByText(text: string): Promise<SearchResult[]> {
 		return results;
 	}
 
-	const nominatimURL = `https://nominatim.openstreetmap.org/search?q=${text}&format=jsonv2`;
-	const response = await fetch(nominatimURL, {
-		method: 'GET'
-	});
-	const jsonResponse = await response.json();
+	// Photon de AC3: GeoJSON, CORS abierto, 120 consultas/min por IP. Sesgo a la posición de la cámara.
+	let photonURL = `https://buscar.ac3.org.co/api?q=${encodeURIComponent(text)}&lang=es&limit=6`;
+	if (bias && isFinite(bias[0]) && isFinite(bias[1])) {
+		photonURL += `&lat=${bias[0].toFixed(5)}&lon=${bias[1].toFixed(5)}&zoom=12&location_bias_scale=0.3`;
+	}
+	let features: any[] = [];
+	try {
+		const response = await fetch(photonURL, {
+			method: 'GET'
+		});
+		const jsonResponse = await response.json();
+		features = Array.isArray(jsonResponse?.features) ? jsonResponse.features : [];
+	} catch (e) {
+		console.error(e);
+	}
 	const latLonMatch = parseLatLon(text);
 
 	if (latLonMatch) {
@@ -42,15 +59,16 @@ async function searchByText(text: string): Promise<SearchResult[]> {
 		});
 	}
 
-	for (let i = 0; i < Math.min(6, jsonResponse.length); i++) {
-		const entry = jsonResponse[i];
+	for (let i = 0; i < Math.min(6, features.length); i++) {
+		const entry = features[i];
+		const p = entry.properties ?? {};
 
 		results.push({
-			id: entry.place_id.toString(),
-			lat: parseFloat(entry.lat),
-			lon: parseFloat(entry.lon),
-			name: entry.display_name,
-			type: `${entry.type}, ${entry.category}`,
+			id: `${p.osm_type}${p.osm_id}-${i}`,
+			lat: +entry.geometry.coordinates[1],
+			lon: +entry.geometry.coordinates[0],
+			name: photonDisplayName(p),
+			type: [p.osm_value, p.osm_key].filter(Boolean).join(', '),
 		});
 	}
 
@@ -58,9 +76,17 @@ async function searchByText(text: string): Promise<SearchResult[]> {
 }
 
 const SearchPanel: React.FC = () => {
+	const actions = useContext(ActionsContext);
 	const [currentResults, setCurrentResults] = useState<SearchResult[]>([]);
 	const searchCallback = useCallback(debounce((value: string): void => {
-		searchByText(value).then(r => {
+		let bias: [number, number] = null;
+		try {
+			const c = actions.getControlsStateHash().split(',');
+			bias = [+c[0], +c[1]];
+		} catch (e) {
+			bias = null;
+		}
+		searchByText(value, bias).then(r => {
 			setCurrentResults(r);
 		});
 	}, 1000), []);

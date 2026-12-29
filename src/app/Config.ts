@@ -5,7 +5,7 @@ const Config = {
 	MaxConcurrentTiles: 150,
 	MaxTilesPerWorker: 1,
 	WorkersCount: Math.min(4, navigator.hardwareConcurrency),
-	StartPosition: {lat: 40.76494, lon: -73.97860, pitch: 45, yaw: 0, distance: 2000},
+	StartPosition: {lat: 4.6381, lon: -74.0841, pitch: 45, yaw: 0, distance: 2000},
 	MinCameraDistance: 10,
 	MaxCameraDistance: 4000,
 	SlippyMapTransitionDuration: 400,
@@ -48,55 +48,55 @@ const Config = {
 	SlippyMapFetchBatchSize: 4,
 	SettingsSchema: {
 		fov: {
-			label: 'Vertical field of view',
+			label: 'Campo de visión vertical',
 			selectRange: [5, 120, 1],
 			selectRangeDefault: 40,
 			category: 'general'
 		},
 		labels: {
-			label: 'Text labels',
+			label: 'Etiquetas de texto',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'general'
 		},
 		terrainHeight: {
-			label: 'Use terrain elevation data',
+			label: 'Relieve del terreno',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'general'
 		},
 		/*airTraffic: {
-			label: 'Real-time air traffic',
+			label: 'Tráfico aéreo en tiempo real',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'general'
 		},*/
 		shadows: {
-			label: 'Shadows',
+			label: 'Sombras',
 			status: ['off', 'low', 'medium', 'high'],
-			statusLabels: ['Disabled', 'Low', 'Medium', 'High'],
+			statusLabels: ['Desactivadas', 'Bajas', 'Medias', 'Altas'],
 			statusDefault: 'medium',
 			category: 'graphics'
 		},
 		taa: {
 			label: 'TAA',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'graphics'
 		},
 		dof: {
-			label: 'Depth of field',
+			label: 'Profundidad de campo',
 			status: ['off', 'low', 'high'],
-			statusLabels: ['Disabled', 'Low quality', 'High quality'],
+			statusLabels: ['Desactivado', 'Calidad baja', 'Calidad alta'],
 			statusDefault: 'off',
 			category: 'graphics'
 		},
 		dofAperture: {
-			label: 'Aperture',
+			label: 'Apertura',
 			parent: 'dof',
 			parentStatusCondition: ['low', 'high'],
 			selectRange: [0.001, 1, 0.001],
@@ -105,44 +105,45 @@ const Config = {
 			category: 'graphics'
 		},
 		dofMode: {
-			label: 'Focusing mode',
+			label: 'Modo de enfoque',
 			parent: 'dof',
 			parentStatusCondition: ['low', 'high'],
 			status: ['center', 'cursor'],
-			statusLabels: ['Screen center', 'Cursor position'],
+			statusLabels: ['Centro de la pantalla', 'Posición del cursor'],
 			statusDefault: 'center',
 			category: 'graphics'
 		},
 		bloom: {
-			label: 'Bloom',
+			label: 'Resplandor (bloom)',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'graphics'
 		},
 		ssr: {
-			label: 'Screen-space reflections',
+			label: 'Reflejos (SSR)',
 			status: ['off', 'low', 'high'],
-			statusLabels: ['Disabled', 'Low quality', 'High quality'],
+			statusLabels: ['Desactivado', 'Calidad baja', 'Calidad alta'],
 			statusDefault: 'off',
 			category: 'graphics'
 		},
 		ssao: {
-			label: 'Screen-space ambient occlusion',
+			label: 'Oclusión ambiental (SSAO)',
 			status: ['off', 'on'],
-			statusLabels: ['Disabled', 'Enabled'],
+			statusLabels: ['Desactivado', 'Activado'],
 			statusDefault: 'on',
 			category: 'graphics'
 		}
 	} as SettingsSchema,
 	OverpassEndpoints: [
-		{url: 'https://overpass-api.de/api/interpreter', isEnabled: true},
+		{url: 'https://overpass.ac3.org.co/api/interpreter', isEnabled: true},
+		{url: 'https://overpass-api.de/api/interpreter', isEnabled: false},
 		{url: 'https://overpass.openstreetmap.ru/cgi/interpreter', isEnabled: false},
 		{url: 'https://overpass.kumi.systems/api/interpreter', isEnabled: false}
 	],
-	TileServerEndpoint: 'https://tiles.streets.gl',
+	TileServerEndpoint: self.location.origin + '/tiles',
 	SlippyEndpointTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-	TilesEndpointTemplate: 'https://tiles.streets.gl/vector/{z}/{x}/{y}'
+	TilesEndpointTemplate: self.location.origin + '/tiles/vector/{z}/{x}/{y}'
 };
 
 export default Config;

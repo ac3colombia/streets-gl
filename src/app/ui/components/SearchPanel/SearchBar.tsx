@@ -13,7 +13,7 @@ const SearchBar: React.FC<{
 		<input
 			type={'text'}
 			className={styles.searchBar__input}
-			placeholder={'Search any place'}
+			placeholder={'Buscar un lugar'}
 			ref={inputRef}
 			onKeyPress={(e): void => {
 				if (e.code === 'Enter') {

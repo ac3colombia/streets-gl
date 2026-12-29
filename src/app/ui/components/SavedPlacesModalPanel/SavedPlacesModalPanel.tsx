@@ -7,6 +7,7 @@ import ModalButtonRow from "~/app/ui/components/ModalPanel/ModalButtonRow";
 import SavedPlace, {SavedPlaceParams} from "~/app/ui/components/SavedPlacesModalPanel/SavedPlace";
 import {ActionsContext} from "~/app/ui/UI";
 import styles from './SavedPlacesModalPanel.scss';
+import {photonDisplayName} from "~/app/ui/components/SearchPanel/SearchPanel";
 
 const SavedPlacesModalPanel: React.FC<{
 	onClose: () => void;
@@ -76,21 +77,26 @@ const SavedPlacesModalPanel: React.FC<{
 		const lon = +components[1];
 
 		const urlParams = new URLSearchParams({
-			format: 'json',
-			addressdetails: '1',
 			lat: lat.toString(),
-			lon: lon.toString()
+			lon: lon.toString(),
+			lang: 'es'
 		});
 
-		fetch('https://nominatim.openstreetmap.org/reverse?' + urlParams.toString(), {
+		// Geocodificación inversa con el Photon de AC3; se adapta al formato que espera el resto del código
+		fetch('https://buscar.ac3.org.co/reverse?' + urlParams.toString(), {
 			method: 'GET'
 		}).then(async response => {
-			const data = await response.json();
+			const photon = await response.json();
+			const p = photon?.features?.[0]?.properties;
+			const data: any = p ? {
+				display_name: photonDisplayName(p),
+				address: {state: p.state, country: p.country ?? 'Colombia', country_code: (p.countrycode ?? '').toLowerCase()}
+			} : {error: true};
 
 			if (data.error) {
-				data.display_name = 'Unknown location';
+				data.display_name = 'Lugar desconocido';
 				data.address = {
-					country: 'Earth'
+					country: 'Tierra'
 				}
 			}
 
@@ -139,7 +145,7 @@ const SavedPlacesModalPanel: React.FC<{
 		updateLocalStorage(newPlaces);
 	}
 
-	return <ModalPanel title={'Saved places'} onClose={onClose}>
+	return <ModalPanel title={'Lugares guardados'} onClose={onClose}>
 		<ModalCategoryContainer>
 			<ModalCategory>
 				{
@@ -162,12 +168,12 @@ const SavedPlacesModalPanel: React.FC<{
 						</div>
 					) : (
 						<div className={styles.savedPlacesPlaceholder}>
-							Nothing here yet
+							Todavía no hay lugares guardados
 						</div>
 					)
 				}
 				<ModalButtonRow
-					labels={['Save current position']}
+					labels={['Guardar la posición actual']}
 					icons={[
 						<AiOutlinePlus size={16}/>,
 					]}

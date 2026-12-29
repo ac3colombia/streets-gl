@@ -91,8 +91,8 @@ const SelectionPanel: React.FC = () => {
 			loaded = true;
 
 			const tags = osm.elements[0].tags ?? {};
-			const name = tags.name ?? 'Unnamed building';
-			const featureType = activeFeature.type === 0 ? 'Way' : 'Relation';
+			const name = tags.name ?? 'Edificación sin nombre';
+			const featureType = activeFeature.type === 0 ? 'Vía' : 'Relación';
 			const type = getType(tags);
 			const osmURL = `https://www.openstreetmap.org/${activeFeature.type === 0 ? 'way' : 'relation'}/${id}`;
 			const idURL = `https://www.openstreetmap.org/edit?${activeFeature.type === 0 ? 'way' : 'relation'}=${id}`;
@@ -149,7 +149,7 @@ const SelectionPanel: React.FC = () => {
 								<a className={styles.links__anchor} href={description.osmURL} target='_blank'>
 									<ModalButton
 										icon={<div className={styles.imageIcon + ' ' + styles['imageIcon--osm']} />}
-										text={'Open on openstreetmap.org'}
+										text={'Ver en openstreetmap.org'}
 									/>
 								</a>
 							) : (
@@ -166,7 +166,7 @@ const SelectionPanel: React.FC = () => {
 								<a className={styles.links__anchor} href={description.idURL} target='_blank'>
 									<ModalButton
 										icon={<div className={styles.imageIcon + ' ' + styles['imageIcon--id']} />}
-										text={'Edit in iD'}
+										text={'Editar en iD'}
 									/>
 								</a>
 							) : (

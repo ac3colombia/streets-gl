@@ -6,7 +6,7 @@ import {MdContentCopy} from "react-icons/md";
 import {AiFillDelete} from "react-icons/ai";
 import {AiFillEdit, AiTwotoneSave} from "react-icons/ai";
 
-const URLBase = 'https://streets.gl/#'
+const URLBase = self.location.origin + '/#'
 
 export interface SavedPlaceParams {
 	id: string;
@@ -112,7 +112,7 @@ const SavedPlace: React.FC<{
 					actions.goToState(params.lat, params.lon, params.pitch, params.yaw, params.distance);
 				}}
 			>
-				Go
+				Ir
 			</button>
 			<button
 				className={styles.container__controls__button}

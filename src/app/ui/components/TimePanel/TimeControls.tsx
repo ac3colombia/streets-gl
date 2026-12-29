@@ -142,7 +142,7 @@ const TimeControls: React.FC = () => {
 
 			setTime(Date.now());
 		}}>
-			Reset to current date and time
+			Volver a la fecha y hora actuales
 		</div>
 	</div>
 }

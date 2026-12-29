@@ -31,11 +31,11 @@ const LoadingScreen: React.FC = () => {
 				<div className={classes.loadingScreen__progressBar__inner} style={{width: `${loadingProgress * 100}%`}}/>
 			</div>
 			<div className={classes.loadingScreen__filePath}>{
-				loadingPath ? `Loading ${loadingPath}` : 'Done'
+				loadingPath ? `Cargando ${loadingPath}` : 'Listo'
 			}</div>
 			<div className={classes.loadingScreen__info}>
 				<a href={IssuesURL} target={'_blank'}>
-					Report an issue
+					Informar un problema
 				</a>
 			</div>
 		</div>

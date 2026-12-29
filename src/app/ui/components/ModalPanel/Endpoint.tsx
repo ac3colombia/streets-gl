@@ -48,7 +48,7 @@ const Endpoint: React.FC<{
 								className={styles.input}
 								ref={inputRef}
 								defaultValue={url}
-								placeholder={'Enter URL starting with https://'}
+								placeholder={'Escriba una dirección que empiece por https://'}
 							/>
 						) : (
 							<div className={styles.title}>{url}</div>
@@ -66,7 +66,7 @@ const Endpoint: React.FC<{
 							}
 						}}
 					>
-						{isEnabled ? 'Turn off' : 'Turn on'}
+						{isEnabled ? 'Desactivar' : 'Activar'}
 					</button>
 				)}
 				{editable && (

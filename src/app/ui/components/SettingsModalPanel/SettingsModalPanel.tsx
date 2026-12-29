@@ -48,7 +48,7 @@ const SettingsModalPanel: React.FC<{
 		return categories;
 	}, [schema]);
 
-	return <ModalPanel title={'Settings'} onClose={onClose}>
+	return <ModalPanel title={'Configuración'} onClose={onClose}>
 		<div className={styles.panelBodyContainer}>
 			<ModalCategoryContainer>
 				<ModalCategory label={'General'}>
@@ -58,7 +58,7 @@ const SettingsModalPanel: React.FC<{
 						})
 					}
 				</ModalCategory>
-				<ModalCategory label={'Graphics'}>
+				<ModalCategory label={'Gráficos'}>
 					{
 						categorizedGroups.graphics.map(group => {
 							return <SettingGroup key={group.parent} group={group}/>
@@ -66,7 +66,7 @@ const SettingsModalPanel: React.FC<{
 					}
 				</ModalCategory>
 				<ModalButtonRow
-					labels={['Reset to defaults']}
+					labels={['Restablecer valores predeterminados']}
 					icons={[<AiOutlineUndo size={16} />]}
 					onClicks={[
 						(): void => actions.resetSettings()
@@ -74,7 +74,7 @@ const SettingsModalPanel: React.FC<{
 				/>
 			</ModalCategoryContainer>
 			{/*<ModalCategoryContainer>
-				<ModalCategory label={'Overpass endpoints'}>
+				<ModalCategory label={'Servidores Overpass'}>
 					<Endpoints
 						ref={endpointsRef}
 						endpoints={endpoints}
@@ -82,7 +82,7 @@ const SettingsModalPanel: React.FC<{
 					/>
 				</ModalCategory>
 				<ModalButtonRow
-					labels={['Add endpoint', 'Reset to defaults']}
+					labels={['Agregar servidor', 'Restablecer valores predeterminados']}
 					icons={[
 						<AiOutlinePlus size={16} />,
 						<AiOutlineUndo size={16} />
