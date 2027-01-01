@@ -142,7 +142,11 @@ const Config = {
 		{url: 'https://overpass.kumi.systems/api/interpreter', isEnabled: false}
 	],
 	TileServerEndpoint: self.location.origin + '/tiles',
+	// Mapa 2D que se ve al alejarse mucho (modo slippy). Ver README de relieve: sigue siendo externo.
 	SlippyEndpointTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+	// Relieve propio de AC3 (Copernicus DEM GLO-30, Terrarium 512 px, z0-12)
+	TerrainEndpointTemplate: 'https://teselas.ac3.org.co/relieve_terreno/{z}/{x}/{y}',
+	TerrainMaxZoom: 12,
 	TilesEndpointTemplate: self.location.origin + '/tiles/vector/{z}/{x}/{y}'
 };
 

@@ -88,6 +88,13 @@ const InfoModalPanel: React.FC<{
 			</ModalCategory>
 		</ModalCategoryContainer>
 		<ModalCategoryContainer>
+			<ModalCategory label={'Datos y licencias'}>
+				<ModalPar isSmall={true}>Mapa: © <ModalParAnchor href={'https://www.openstreetmap.org/copyright'}>colaboradores de OpenStreetMap</ModalParAnchor> (ODbL).</ModalPar>
+				<ModalPar isSmall={true}>Relieve (AC3, a partir de <ModalParAnchor href={'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'}>Copernicus DEM GLO-30</ModalParAnchor>): produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</ModalPar>
+				<ModalPar isSmall={true}>Letra Inter © The Inter Project Authors (SIL Open Font License 1.1).</ModalPar>
+			</ModalCategory>
+		</ModalCategoryContainer>
+		<ModalCategoryContainer>
 			<ModalCategory label={'Controles de teclado y mouse'}>
 				<div className={styles.controls}>
 					{
